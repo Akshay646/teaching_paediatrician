@@ -1,1 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Ajinkya Kale — Neonatologist</title>
+  <meta name="description" content="Dr. Ajinkya Kale — paediatrician by training, neonatologist by passion, teacher by birth. Caring for premature and critically ill newborns, training clinicians worldwide, and working to cut newborn mortality." />
 
+  <!-- Bootstrap 5 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================
+   Dr. Ajinkya Kale — Portfolio
+   Design: "Systems Schematic" — care as a living network
+   ============================================================ */
+
+:root {
+  --ink:        #0A1018;
+  --ink-2:      #0E1726;
+  --panel:      #111E31;
+  --panel-edge: rgba(143, 167, 201, 0.16);
+  --blueprint:  #3B8CFF;
+  --blueprint-soft: rgba(59, 140, 255, 0.14);
+  --signal:     #F6A623;
+  --mist:       #8FA7C9;
+  --mist-dim:   #5C708C;
+  --paper:      #EAF1FB;
+  --grid-line:  rgba(96, 130, 178, 0.08);
+
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body:    "Inter", system-ui, sans-serif;
+  --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position: center top;
+}
+
+::selection { background: var(--blueprint); color: #fff; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; margin: 0; }
+.mono { font-family: var(--mono); }
+
+/* ---------- Layout helpers ---------- */
+.section { padding: 56px 0; position: relative; }
+@media (max-width: 700px) { .section { padding: 36px 0; } }
+.container-tight { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px; height: 1px;
+  background: var(--blueprint);
+  display: inline-block;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  letter-spacing: -0.02em;
+  margin: 18px 0 0;
+  max-width: 20ch;
+}
+.section-lead {
+  color: var(--mist);
+  max-width: 60ch;
+  margin-top: 18px;
+  font-size: 1.05rem;
+}
+
+/* ============================================================ NAV */
+.nav {
+  position: fixed; inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px;
+  transition: background .35s var(--ease), backdrop-filter .35s var(--ease), border-color .35s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(10, 16, 24, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--panel-edge);
+}
+.nav-brand {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-brand .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 12px var(--signal);
+  animation: pulse 2.6s var(--ease) infinite;
+}
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--mist);
+  position: relative;
+  transition: color .25s var(--ease);
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -6px;
+  width: 0; height: 1px; background: var(--blueprint);
+  transition: width .3s var(--ease);
+}
+.nav-links a:hover { color: var(--paper); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links .num { color: var(--mist-dim); margin-right: 5px; }
+
+@media (max-width: 980px) { .nav-links { gap: 22px; } }
+@media (max-width: 860px) { .nav-links a:not(.nav-cta):not(.nav-ico) { display: none; } }
+
+.nav-cta {
+  border: 1px solid var(--blueprint);
+  color: var(--blueprint) !important;
+  padding: 9px 16px; border-radius: 999px;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.nav-cta::after { display: none; }
+.nav-cta:hover { background: var(--blueprint); color: #fff !important; }
+
+.nav-ico {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--panel-edge);
+  display: grid; place-items: center;
+  transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.nav-ico svg { width: 18px; height: 18px; }
+.nav-ico::after { display: none; }
+.nav-ico:hover { transform: translateY(-2px); }
+
+/* Brand colours, always on (not only on hover) */
+.nav-ico.yt { color: #FF0000; border-color: rgba(255, 0, 0, 0.34); background: rgba(255, 0, 0, 0.08); }
+.nav-ico.yt:hover { border-color: #FF0000; background: rgba(255, 0, 0, 0.16); box-shadow: 0 6px 18px rgba(255, 0, 0, 0.22); }
+
+.nav-ico.li { color: #0A66C2; border-color: rgba(10, 102, 194, 0.38); background: rgba(10, 102, 194, 0.10); }
+.nav-ico.li:hover { border-color: #0A66C2; background: rgba(10, 102, 194, 0.20); box-shadow: 0 6px 18px rgba(10, 102, 194, 0.26); }
+
+/* Instagram is a gradient mark - the SVG paints itself via url(#igGrad) */
+.nav-ico.ig { border-color: rgba(214, 41, 118, 0.38); background: rgba(214, 41, 118, 0.10); }
+.nav-ico.ig:hover { border-color: #D62976; background: rgba(214, 41, 118, 0.20); box-shadow: 0 6px 18px rgba(214, 41, 118, 0.26); }
+
+/* ============================================================ HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+#net {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(120% 90% at 22% 50%, rgba(10,16,24,0.92) 0%, rgba(10,16,24,0.55) 45%, rgba(10,16,24,0.15) 100%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; width: 100%; }
+
+.hero-tag {
+  font-family: var(--mono);
+  color: var(--mist);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  opacity: 0; transform: translateY(14px);
+  animation: rise .8s var(--ease) .15s forwards;
+}
+.hero-tag b { color: var(--blueprint); font-weight: 600; }
+
+.hero h1 {
+  font-size: clamp(3rem, 9vw, 6.6rem);
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+.hero h1 .line { display: block; overflow: hidden; }
+.hero h1 .line span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: rise .9s var(--ease) forwards;
+}
+.hero h1 .line:nth-child(1) span { animation-delay: .25s; }
+.hero h1 .line:nth-child(2) span { animation-delay: .38s; color: var(--mist); }
+
+.hero-sub {
+  margin-top: 30px;
+  max-width: 52ch;
+  color: var(--mist);
+  font-size: 1.18rem;
+  opacity: 0; transform: translateY(14px);
+  animation: rise .9s var(--ease) .6s forwards;
+}
+.hero-sub .hl { color: var(--paper); }
+
+.hero-actions {
+  margin-top: 40px;
+  display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0; transform: translateY(14px);
+  animation: rise .9s var(--ease) .78s forwards;
+}
+.btn-primary, .btn-ghost {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  padding: 14px 26px;
+  border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn-primary {
+  background: var(--blueprint); color: #fff; border: 1px solid var(--blueprint);
+  box-shadow: 0 8px 30px rgba(59,140,255,0.28);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(59,140,255,0.4); }
+.btn-ghost { background: transparent; color: var(--paper); border: 1px solid var(--panel-edge); }
+.btn-ghost:hover { border-color: var(--mist); transform: translateY(-3px); }
+
+.hero-hint {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  z-index: 3;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--mist-dim);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero-hint .bar { width: 1px; height: 34px; background: linear-gradient(var(--mist-dim), transparent); animation: drop 1.8s var(--ease) infinite; }
+
+.node-tip {
+  position: fixed; z-index: 60; pointer-events: none;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em;
+  background: var(--panel); color: var(--paper);
+  border: 1px solid var(--panel-edge); border-radius: 7px;
+  padding: 6px 10px; transform: translate(-50%, -150%);
+  opacity: 0; transition: opacity .15s var(--ease);
+  white-space: nowrap;
+}
+.node-tip .k { color: var(--blueprint); }
+
+/* ============================================================ STATS */
+.stats {
+  border-top: 1px solid var(--panel-edge);
+  border-bottom: 1px solid var(--panel-edge);
+  background: linear-gradient(var(--ink-2), var(--ink));
+}
+.stats .row { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+.stats .row > [class*="col-"] { width: auto; max-width: none; flex: none; padding: 0 14px; }
+@media (max-width: 767px) { .stats .row { grid-template-columns: 1fr 1fr; } }
+.stat { padding: 46px 0; text-align: left; position: relative; }
+.stat + .stat::before {
+  content: ""; position: absolute; left: 0; top: 30px; bottom: 30px; width: 1px;
+  background: var(--panel-edge);
+}
+.stat .num {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: -0.03em; line-height: 1;
+  color: var(--paper);
+}
+.stat .num .u { color: var(--blueprint); }
+.stat .num.word {
+  font-size: clamp(1.35rem, 2.7vw, 2rem);
+  color: var(--blueprint);
+  line-height: 1.05;
+}
+.stat .lbl {
+  font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em;
+  color: var(--mist); margin-top: 14px; max-width: 26ch;
+}
+@media (max-width: 767px) {
+  .stat + .stat::before { display: none; }
+  .stat { padding: 28px 0; border-top: 1px solid var(--panel-edge); }
+  .stats .row > div:first-child .stat { border-top: none; }
+}
+
+/* ============================================================ TIMELINE */
+.timeline { position: relative; margin-top: 60px; }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px;
+  background: linear-gradient(var(--blueprint), var(--panel-edge));
+}
+.tl-item {
+  position: relative; padding: 0 0 56px 44px;
+  opacity: 0; transform: translateX(22px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.tl-item.in { opacity: 1; transform: none; }
+.tl-item::before {
+  content: ""; position: absolute; left: 0; top: 6px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--ink); border: 2px solid var(--blueprint);
+  box-shadow: 0 0 0 5px rgba(59,140,255,0.12);
+}
+.tl-item.cur::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 5px rgba(246,166,35,0.16); }
+
+.tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.tl-role { font-family: var(--display); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; }
+.tl-co { color: var(--blueprint); font-weight: 600; }
+.tl-date {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
+  color: var(--mist-dim); margin-left: auto;
+}
+.tl-points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 14px; }
+.tl-points li {
+  position: relative; padding-left: 22px; color: var(--mist); font-size: 0.98rem; max-width: 72ch;
+}
+.tl-points li::before {
+  content: "▹"; position: absolute; left: 0; top: 0; color: var(--blueprint); font-size: 0.85rem;
+}
+.tl-points li b { color: var(--paper); font-weight: 600; }
+
+/* ============================================================ GALLERY (horizontal video cards) */
+.gallery-scroll {
+  display: flex; gap: 20px; overflow-x: auto;
+  margin-top: 46px; padding: 6px 4px 22px;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+.gallery-scroll::-webkit-scrollbar { height: 8px; }
+.gallery-scroll::-webkit-scrollbar-thumb { background: var(--panel-edge); border-radius: 999px; }
+.gallery-scroll::-webkit-scrollbar-track { background: transparent; }
+.vid-card {
+  flex: 0 0 auto; width: 330px; max-width: 82vw; scroll-snap-align: start;
+  background: var(--panel); border: 1px solid var(--panel-edge);
+  border-radius: 16px; overflow: hidden; display: block;
+  transition: transform .35s var(--ease), border-color .35s var(--ease);
+}
+.vid-card:hover { transform: translateY(-6px); border-color: var(--blueprint); }
+.vid-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink-2); }
+.vid-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+.vid-card:hover .vid-thumb img { transform: scale(1.06); }
+.vid-thumb::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,16,24,0) 45%, rgba(10,16,24,0.45));
+  opacity: 0; transition: opacity .35s var(--ease);
+}
+.vid-card:hover .vid-thumb::after { opacity: 1; }
+.vid-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(10,16,24,0.68); border: 1px solid rgba(234,241,251,0.4);
+  display: grid; place-items: center;
+  transition: background .3s var(--ease), transform .3s var(--ease), border-color .3s var(--ease);
+}
+.vid-card:hover .vid-play { background: var(--blueprint); border-color: var(--blueprint); transform: translate(-50%, -50%) scale(1.08); }
+.vid-play svg { width: 22px; height: 22px; margin-left: 3px; fill: #fff; }
+.vid-cap {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: var(--mist);
+}
+.vid-cap .yt { color: var(--mist-dim); transition: color .25s var(--ease); }
+.vid-card:hover .vid-cap .yt { color: var(--blueprint); }
+.gallery-hint { font-family: var(--mono); font-size: 0.72rem; color: var(--mist-dim); margin-top: 8px; letter-spacing: 0.04em; }
+
+/* ============================================================ SKILLS */
+.skill-grid { margin-top: 54px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .skill-grid { grid-template-columns: 1fr; } }
+
+.skill-card {
+  background: var(--panel); border: 1px solid var(--panel-edge);
+  border-radius: 16px; padding: 26px 24px;
+  position: relative; overflow: hidden;
+  transition: transform .35s var(--ease), border-color .35s var(--ease);
+  opacity: 0; transform: translateY(22px);
+}
+.skill-card.in { opacity: 1; transform: none; }
+.skill-card.wide { grid-column: 1 / -1; }
+.skill-card:hover { transform: translateY(-6px); border-color: var(--blueprint); }
+.skill-card::after {
+  content: ""; position: absolute; right: -40px; top: -40px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--blueprint-soft); filter: blur(10px);
+  opacity: 0; transition: opacity .35s var(--ease);
+}
+.skill-card:hover::after { opacity: 1; }
+.skill-card .idx { font-family: var(--mono); font-size: 0.72rem; color: var(--mist-dim); }
+.skill-card h3 { font-size: 1.12rem; margin: 10px 0 16px; }
+.skill-card p.focus-line { color: var(--mist); font-size: 0.95rem; line-height: 1.55; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.02em;
+  color: var(--mist); background: var(--ink-2);
+  border: 1px solid var(--panel-edge); border-radius: 7px; padding: 6px 11px;
+  transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+.chip:hover { color: var(--paper); border-color: var(--blueprint); background: var(--blueprint-soft); }
+
+/* ============================================================ EDUCATION */
+.edu-grid { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 700px) { .edu-grid { grid-template-columns: 1fr; } }
+.edu-card {
+  background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px;
+  padding: 28px 26px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.edu-card.in { opacity: 1; transform: none; }
+.edu-card h3 { font-size: 1.16rem; }
+.edu-card .where { color: var(--blueprint); font-family: var(--mono); font-size: 0.78rem; margin-top: 8px; }
+.edu-card .when { color: var(--mist-dim); font-family: var(--mono); font-size: 0.72rem; margin-top: 6px; }
+.edu-cred {
+  font-family: var(--display); font-weight: 600; font-size: 1.4rem; color: var(--signal);
+  white-space: nowrap;
+}
+.edu-cred small { font-family: var(--mono); font-size: 0.6rem; color: var(--mist-dim); display: block; text-align: right; letter-spacing: 0.08em; }
+
+/* ============================================================ PROFILE */
+.profile-grid {
+  margin-top: 46px;
+  display: grid; grid-template-columns: 1.02fr 1fr; gap: 18px;
+  align-items: start;
+}
+@media (max-width: 860px) { .profile-grid { grid-template-columns: 1fr; } }
+
+.profile-card {
+  background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px;
+  padding: 28px 26px;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.profile-card.in { opacity: 1; transform: none; }
+.profile-card .idx { font-family: var(--mono); font-size: 0.72rem; color: var(--mist-dim); }
+.profile-card h3 { font-size: 1.16rem; margin: 10px 0 0; }
+
+.pf-rows { list-style: none; margin: 22px 0 0; padding: 0; }
+.pf-rows li {
+  display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;
+  padding: 14px 0; border-top: 1px solid var(--panel-edge);
+}
+.pf-rows li:first-child { border-top: none; padding-top: 0; }
+.pf-rows li:last-child { padding-bottom: 0; }
+.pf-k {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--mist-dim);
+  flex: 0 0 7.6rem;
+}
+.pf-v { color: var(--paper); font-size: 0.98rem; flex: 1 1 12rem; }
+.pf-v small { display: block; color: var(--mist); font-family: var(--mono); font-size: 0.72rem; margin-top: 4px; letter-spacing: 0.03em; }
+
+.profile-card .contact-options { margin-top: 22px; }
+
+/* ============================================================ CONTACT / FOOTER */
+.contact { text-align: center; border-top: 1px solid var(--panel-edge); background: linear-gradient(var(--ink), var(--ink-2)); }
+.contact .eyebrow { justify-content: center; }
+.contact .eyebrow::before { display: none; }
+.contact h2 { font-size: clamp(2.2rem, 6vw, 4.2rem); letter-spacing: -0.03em; margin-top: 18px; }
+.contact-mail {
+  display: inline-block; margin-top: 26px;
+  font-family: var(--display); font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--blueprint); border-bottom: 1px solid transparent; transition: border-color .25s var(--ease);
+}
+.contact-mail:hover { border-color: var(--blueprint); }
+.socials { margin-top: 40px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.social {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--mist);
+  border: 1px solid var(--panel-edge); border-radius: 999px; padding: 11px 20px;
+  transition: color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+}
+.social:hover { color: var(--paper); border-color: var(--blueprint); transform: translateY(-3px); }
+.foot {
+  margin-top: 70px; padding-top: 26px; border-top: 1px solid var(--panel-edge);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-family: var(--mono); font-size: 0.72rem; color: var(--mist-dim);
+}
+
+/* ============================================================ ANIMATIONS */
+@keyframes rise { to { transform: translateY(0); opacity: 1; } }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .55; } }
+@keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* ============================================================ CONTACT MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: rgba(6, 10, 16, 0.66); backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity .3s var(--ease);
+}
+.modal-overlay[hidden] { display: none; }
+.modal-overlay.open { opacity: 1; }
+.modal-card {
+  position: relative; width: 100%; max-width: 440px;
+  background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 22px;
+  padding: 34px 30px;
+  transform: translateY(18px) scale(.98); opacity: 0;
+  transition: transform .35s var(--ease), opacity .35s var(--ease);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+}
+.modal-overlay.open .modal-card { transform: none; opacity: 1; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--panel-edge); background: var(--ink-2); color: var(--mist);
+  cursor: pointer; font-size: 0.85rem; display: grid; place-items: center;
+  transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+.modal-close:hover { color: var(--paper); border-color: var(--mist); }
+.modal-card .eyebrow::before { display: none; }
+.modal-card h3 { font-size: 1.9rem; letter-spacing: -0.02em; margin-top: 14px; }
+.modal-sub { color: var(--mist); margin-top: 8px; font-size: 0.98rem; }
+.contact-options { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+.contact-opt {
+  display: flex; align-items: center; gap: 16px; padding: 15px 18px; border-radius: 14px;
+  background: var(--ink-2); border: 1px solid var(--panel-edge);
+  transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+.contact-opt:hover { transform: translateY(-3px); border-color: var(--blueprint); background: var(--blueprint-soft); }
+.co-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.co-icon svg { width: 22px; height: 22px; }
+.co-icon.li   { background: rgba(10, 102, 194, 0.16); color: #0A66C2; }
+.co-icon.mail { background: rgba(246, 166, 35, 0.14); color: #F6A623; }
+.co-icon.tel  { background: rgba(37, 211, 102, 0.14); color: #25D366; }
+.co-icon.ig   { background: rgba(214, 41, 118, 0.14); }
+.co-icon.yt   { background: rgba(255, 0, 0, 0.12); color: #FF0000; }
+.co-text { display: flex; flex-direction: column; line-height: 1.25; }
+.co-text b { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+.co-text small { font-family: var(--mono); font-size: 0.74rem; color: var(--mist); margin-top: 3px; }
+.co-arrow { margin-left: auto; color: var(--mist-dim); font-family: var(--mono); transition: transform .25s var(--ease), color .25s var(--ease); }
+.contact-opt:hover .co-arrow { color: var(--blueprint); transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) { .modal-overlay, .modal-card { transition: none; } }
+
+/* ============================================================ ACCESSIBILITY */
+:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .hero h1 .line span, .hero-tag, .hero-sub, .hero-actions { opacity: 1 !important; transform: none !important; }
+  .tl-item, .skill-card, .edu-card, .profile-card { opacity: 1 !important; transform: none !important; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ============================ NAV ============================ -->
+  <nav class="nav">
+    <a href="#top" class="nav-brand"><span class="dot"></span> dr.&nbsp;ajinkya&nbsp;kale</a>
+    <div class="nav-links">
+      <a href="#profile"><span class="num">06</span>profile</a>
+      <a class="nav-ico yt" href="https://www.youtube.com/@REPLACE-WITH-CHANNEL" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.39.57A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.13C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.57A3 3 0 0 0 23.5 17.8 31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12z"/></svg>
+      </a>
+      <a class="nav-ico ig" href="https://www.instagram.com/teaching_paediatrician?igshid=Zjc2ZTc4Nzk%3D" target="_blank" rel="noopener" aria-label="Instagram profile" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FEDA75"/><stop offset="25%" stop-color="#FA7E1E"/>
+              <stop offset="50%" stop-color="#D62976"/><stop offset="75%" stop-color="#962FBF"/>
+              <stop offset="100%" stop-color="#4F5BD5"/>
+            </linearGradient>
+          </defs>
+          <rect x="2.9" y="2.9" width="18.2" height="18.2" rx="5.2" stroke="url(#igGrad)" stroke-width="1.9"/>
+          <circle cx="12" cy="12" r="4.2" stroke="url(#igGrad)" stroke-width="1.9"/>
+          <circle cx="17.4" cy="6.7" r="1.2" fill="url(#igGrad)"/>
+        </svg>
+      </a>
+      <a class="nav-ico li" href="https://www.linkedin.com/in/drajinkykaleneonatologist" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7.5 0h4.78v2.2h.07c.67-1.2 2.3-2.46 4.73-2.46 5.06 0 6 3.33 6 7.66V24h-5v-7.4c0-1.77-.03-4.05-2.47-4.05-2.47 0-2.85 1.93-2.85 3.92V24h-5V8z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============================ HERO ============================ -->
+  <header class="hero" id="top">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="container-tight">
+        <p class="hero-tag">Neonatologist · <b>London, UK</b> · caring since 2019</p>
+        <h1>
+          <span class="line"><span>Ajinkya</span></span>
+          <span class="line"><span>Kale</span></span>
+        </h1>
+        <p class="hero-sub">
+          Paediatrician by training, <span class="hl">neonatologist by passion</span>, teacher by birth —
+          caring for premature and critically ill newborns, <span class="hl">training clinicians worldwide</span>,
+          and working to cut newborn mortality.
+        </p>
+        <div class="hero-actions">
+          <a href="#experience" class="btn-primary">View experience →</a>
+          <a href="#contact" class="btn-ghost" data-open-contact>Get in touch</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-hint" aria-hidden="true">
+      <span>drag your cursor through the graph</span>
+      <span class="bar"></span>
+    </div>
+  </header>
+  <div id="nodeTip" class="node-tip" role="status" aria-live="polite"></div>
+
+  <!-- ============================ STATS ============================ -->
+  <section class="stats">
+    <div class="container-tight">
+      <div class="row">
+        <div class="col-6 col-md-3">
+          <div class="stat">
+            <div class="num"><span data-count="6">0</span><span class="u">+</span></div>
+            <div class="lbl">Years practising neonatal medicine in the UK</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat">
+            <div class="num word">NLS·GIC·NRP</div>
+            <div class="lbl">Resuscitation instructor &amp; provider credentials</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat">
+            <div class="num"><span data-count="23">0</span></div>
+            <div class="lbl">India's neonatal deaths per 1,000 births — the number he's helping drive toward single digits</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat">
+            <div class="num word">Educator</div>
+            <div class="lbl">Mentoring students across the globe toward careers in paediatrics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ GALLERY / TALKS ============================ -->
+  <section class="section" id="gallery" style="border-top: 1px solid var(--panel-edge);">
+    <div class="container-tight">
+      <span class="eyebrow">01 — Talks &amp; media</span>
+      <h2 class="section-title">Talks, teaching and media.</h2>
+      <p class="section-lead">A selection of recorded talks and sessions. Scroll sideways to browse — tap any card to watch it on YouTube.</p>
+
+      <div class="gallery-scroll" role="list">
+          <a class="vid-card" role="listitem" href="https://www.youtube.com/watch?v=jTO4r-YnMcQ" target="_blank" rel="noopener" aria-label="Watch video on YouTube">
+            <div class="vid-thumb">
+              <img loading="lazy" src="https://img.youtube.com/vi/jTO4r-YnMcQ/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://img.youtube.com/vi/jTO4r-YnMcQ/hqdefault.jpg';"
+                   alt="Video thumbnail" />
+              <span class="vid-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="vid-cap"><span>Watch</span><span class="yt">YouTube ↗</span></div>
+          </a>
+          <a class="vid-card" role="listitem" href="https://www.youtube.com/watch?v=PlxT8jNHw7A" target="_blank" rel="noopener" aria-label="Watch video on YouTube">
+            <div class="vid-thumb">
+              <img loading="lazy" src="https://img.youtube.com/vi/PlxT8jNHw7A/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://img.youtube.com/vi/PlxT8jNHw7A/hqdefault.jpg';"
+                   alt="Video thumbnail" />
+              <span class="vid-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="vid-cap"><span>Watch</span><span class="yt">YouTube ↗</span></div>
+          </a>
+          <a class="vid-card" role="listitem" href="https://www.youtube.com/watch?v=0HR2iADdYxA" target="_blank" rel="noopener" aria-label="Watch video on YouTube">
+            <div class="vid-thumb">
+              <img loading="lazy" src="https://img.youtube.com/vi/0HR2iADdYxA/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://img.youtube.com/vi/0HR2iADdYxA/hqdefault.jpg';"
+                   alt="Video thumbnail" />
+              <span class="vid-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="vid-cap"><span>Watch</span><span class="yt">YouTube ↗</span></div>
+          </a>
+          <a class="vid-card" role="listitem" href="https://www.youtube.com/watch?v=DQSx7bPVQQA" target="_blank" rel="noopener" aria-label="Watch video on YouTube">
+            <div class="vid-thumb">
+              <img loading="lazy" src="https://img.youtube.com/vi/DQSx7bPVQQA/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://img.youtube.com/vi/DQSx7bPVQQA/hqdefault.jpg';"
+                   alt="Video thumbnail" />
+              <span class="vid-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="vid-cap"><span>Watch</span><span class="yt">YouTube ↗</span></div>
+          </a>
+          <a class="vid-card" role="listitem" href="https://www.youtube.com/watch?v=sDavIwpKdmY" target="_blank" rel="noopener" aria-label="Watch video on YouTube">
+            <div class="vid-thumb">
+              <img loading="lazy" src="https://img.youtube.com/vi/sDavIwpKdmY/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://img.youtube.com/vi/sDavIwpKdmY/hqdefault.jpg';"
+                   alt="Video thumbnail" />
+              <span class="vid-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="vid-cap"><span>Watch</span><span class="yt">YouTube ↗</span></div>
+          </a>
+          <a class="vid-card" role="listitem" href="https://www.youtube.com/watch?v=Fh3itfUA9_c" target="_blank" rel="noopener" aria-label="Watch video on YouTube">
+            <div class="vid-thumb">
+              <img loading="lazy" src="https://img.youtube.com/vi/Fh3itfUA9_c/maxresdefault.jpg"
+                   onerror="this.onerror=null;this.src='https://img.youtube.com/vi/Fh3itfUA9_c/hqdefault.jpg';"
+                   alt="Video thumbnail" />
+              <span class="vid-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="vid-cap"><span>Watch</span><span class="yt">YouTube ↗</span></div>
+          </a>
+      </div>
+      <p class="gallery-hint">↔ scroll to see more</p>
+    </div>
+  </section>
+
+  <!-- ============================ EXPERIENCE ============================ -->
+  <section class="section" id="experience">
+    <div class="container-tight">
+      <span class="eyebrow">02 — Experience</span>
+      <h2 class="section-title">From the UK neonatal unit to India's newborn-survival mission.</h2>
+
+      <div class="timeline">
+        <!-- Current -->
+        <article class="tl-item cur" data-delay="0">
+          <div class="tl-head">
+            <span class="tl-role">Consultant Neonatologist · Trainer &amp; Mentor · <span class="tl-co">Community Empowerment Lab (CEL)</span></span>
+            <span class="tl-date">OCT 2024 — PRESENT</span>
+          </div>
+          <ul class="tl-points">
+            <li>Working with CEL as a neonatal consultant to help India cut its <b>neonatal mortality rate of 23 per 1,000 live births</b> toward the 2030 Sustainable Development Goal of single digits.</li>
+            <li>Strategising against the <b>four biggest newborn killers</b> — birth asphyxia, prematurity, neonatal infections and congenital malformations.</li>
+            <li>Training and mentoring frontline clinicians to strengthen correct neonatal practice at the point of care.</li>
+          </ul>
+        </article>
+
+        <!-- Resuscitation Council UK -->
+        <article class="tl-item" data-delay="80">
+          <div class="tl-head">
+            <span class="tl-role">Instructor · <span class="tl-co">Resuscitation Council UK</span></span>
+            <span class="tl-date">MAR 2020 — PRESENT</span>
+          </div>
+          <ul class="tl-points">
+            <li>Teaching newborn and advanced life support to clinicians as an <b>NLS, GIC and NRP</b> instructor and provider.</li>
+            <li>Turning best-practice resuscitation into a reflex — the skills that decide the first minutes of a newborn's life.</li>
+          </ul>
+        </article>
+
+        <!-- Homerton -->
+        <article class="tl-item" data-delay="120">
+          <div class="tl-head">
+            <span class="tl-role">Doctor · <span class="tl-co">Homerton Healthcare NHS Foundation Trust</span></span>
+            <span class="tl-date">MAY 2023 — DEC 2024</span>
+          </div>
+          <ul class="tl-points">
+            <li>Delivering neonatal and paediatric care within a busy London NHS trust.</li>
+            <li>Combining hands-on clinical work with teaching, audit and quality-improvement activity.</li>
+          </ul>
+        </article>
+
+        <!-- Wirral -->
+        <article class="tl-item" data-delay="160">
+          <div class="tl-head">
+            <span class="tl-role">Senior Registrar · <span class="tl-co">Wirral University Teaching Hospital NHS Foundation Trust</span></span>
+            <span class="tl-date">JUN 2019 — MAY 2023</span>
+          </div>
+          <ul class="tl-points">
+            <li>Four years of senior registrar practice in neonatal medicine, caring for premature and critically ill babies.</li>
+            <li>Undertook a <b>Fellowship in Neonatal Medicine</b> alongside clinical duties, with a focus on audit, quality improvement and infection prevention.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOCUS — four newborn threats (precise) ============================ -->
+  <section class="section" id="focus" style="border-top: 1px solid var(--panel-edge);">
+    <div class="container-tight">
+      <span class="eyebrow">03 — Areas of focus</span>
+      <h2 class="section-title">The four biggest threats to a newborn's first month.</h2>
+      <p class="section-lead">India's neonatal mortality rate is 23 per 1,000 live births; the 2030 goal is single digits. Getting there means tackling four causes head-on.</p>
+
+      <div class="skill-grid">
+        <div class="skill-card" data-delay="0">
+          <div class="idx">/ 01</div>
+          <h3>Birth asphyxia</h3>
+          <p class="focus-line">Skilled resuscitation at every delivery — the reflex NRP, NLS and GIC training build.</p>
+        </div>
+        <div class="skill-card" data-delay="60">
+          <div class="idx">/ 02</div>
+          <h3>Prematurity</h3>
+          <p class="focus-line">Warmth, careful feeding and breathing support through the fragile first weeks.</p>
+        </div>
+        <div class="skill-card" data-delay="120">
+          <div class="idx">/ 03</div>
+          <h3>Neonatal infections</h3>
+          <p class="focus-line">Clean births, hand hygiene, early recognition and prompt treatment.</p>
+        </div>
+        <div class="skill-card" data-delay="0">
+          <div class="idx">/ 04</div>
+          <h3>Congenital malformations</h3>
+          <p class="focus-line">Early detection and the right referral, opening the door to correction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SKILLS ============================ -->
+  <section class="section" id="skills" style="background: var(--ink-2); border-top: 1px solid var(--panel-edge); border-bottom: 1px solid var(--panel-edge);">
+    <div class="container-tight">
+      <span class="eyebrow">04 — Expertise</span>
+      <h2 class="section-title">The practice, grouped the way it actually works.</h2>
+
+      <div class="skill-grid">
+        <div class="skill-card" data-delay="0">
+          <div class="idx">/ 01</div>
+          <h3>Clinical</h3>
+          <div class="chips">
+            <span class="chip">Neonatology</span><span class="chip">Paediatrics</span>
+            <span class="chip">Neonatal Intensive Care</span><span class="chip">Newborn Resuscitation</span>
+          </div>
+        </div>
+        <div class="skill-card" data-delay="60">
+          <div class="idx">/ 02</div>
+          <h3>Education</h3>
+          <div class="chips">
+            <span class="chip">Medical Education</span><span class="chip">Teaching</span>
+            <span class="chip">Mentoring</span><span class="chip">NLS / GIC / NRP Instruction</span>
+          </div>
+        </div>
+        <div class="skill-card" data-delay="120">
+          <div class="idx">/ 03</div>
+          <h3>Quality &amp; Research</h3>
+          <div class="chips">
+            <span class="chip">Audits</span><span class="chip">Quality Improvement</span>
+            <span class="chip">Infection Prevention</span><span class="chip">Research</span>
+          </div>
+        </div>
+        <div class="skill-card" data-delay="0">
+          <div class="idx">/ 04</div>
+          <h3>Focus areas</h3>
+          <div class="chips">
+            <span class="chip">Prematurity</span><span class="chip">Birth Asphyxia</span>
+            <span class="chip">Neonatal Infections</span><span class="chip">Congenital Care</span>
+          </div>
+        </div>
+        <div class="skill-card" data-delay="60">
+          <div class="idx">/ 05</div>
+          <h3>Languages</h3>
+          <div class="chips">
+            <span class="chip">English (Full Professional)</span>
+          </div>
+        </div>
+        <div class="skill-card" data-delay="120">
+          <div class="idx">/ 06</div>
+          <h3>Patient care</h3>
+          <div class="chips">
+            <span class="chip">Family-Centred Care</span><span class="chip">Premature Care</span>
+            <span class="chip">Critical Care</span>
+          </div>
+        </div>
+        <div class="skill-card wide" data-delay="0">
+          <div class="idx">/ 07</div>
+          <h3>Mission &amp; advocacy</h3>
+          <div class="chips">
+            <span class="chip">Global Mentoring</span><span class="chip">Neonatal Advocacy</span>
+            <span class="chip">Newborn Survival</span><span class="chip">SDG 2030 · NMR Reduction</span>
+            <span class="chip">Correct Neonatal Practice</span><span class="chip">Trainer of Trainers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ EDUCATION ============================ -->
+  <section class="section" id="education">
+    <div class="container-tight">
+      <span class="eyebrow">05 — Education</span>
+      <h2 class="section-title">A strong clinical and academic foundation.</h2>
+
+      <div class="edu-grid">
+        <div class="edu-card" data-delay="0">
+          <div>
+            <h3>MD, Paediatrics</h3>
+            <div class="where">Smt. Kashibai Navale Medical College &amp; Hospital · MUHS</div>
+            <div class="when">AUG 2013 — AUG 2016</div>
+          </div>
+          <div class="edu-cred">MD<small>PAEDIATRICS</small></div>
+        </div>
+        <div class="edu-card" data-delay="80">
+          <div>
+            <h3>Fellowship in Neonatal Medicine</h3>
+            <div class="where">Wirral University Hospital Trust (WUTH)</div>
+            <div class="when">Neonatal Medicine</div>
+          </div>
+          <div class="edu-cred">Fellow<small>NEONATOLOGY</small></div>
+        </div>
+        <div class="edu-card" data-delay="0">
+          <div>
+            <h3>Medical Degree</h3>
+            <div class="where">Padmashree Dr D. Y. Patil Vidyapeeth</div>
+            <div class="when">2007 — 2011</div>
+          </div>
+          <div class="edu-cred">MBBS<small>MEDICINE</small></div>
+        </div>
+        <div class="edu-card" data-delay="80">
+          <div>
+            <h3>Doctor of Medicine — MD, Paediatrics</h3>
+            <div class="where">Maharashtra University of Health Sciences</div>
+            <div class="when">Paediatrics</div>
+          </div>
+          <div class="edu-cred">MD<small>UNIVERSITY</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================ PROFILE ============================ -->
+  <section class="section" id="profile" style="background: var(--ink-2); border-top: 1px solid var(--panel-edge); border-bottom: 1px solid var(--panel-edge);">
+    <div class="container-tight">
+      <span class="eyebrow">06 &mdash; Profile</span>
+      <h2 class="section-title">Profile and direct contact.</h2>
+      <p class="section-lead">The essentials in one place &mdash; who he is, where he practises, and the quickest ways to reach him.</p>
+
+      <div class="profile-grid">
+        <div class="profile-card" data-delay="0">
+          <div class="idx">/ At a glance</div>
+          <h3>Dr. Ajinkya Kale</h3>
+          <ul class="pf-rows">
+            <li>
+              <span class="pf-k">Role</span>
+              <span class="pf-v">Consultant Neonatologist<small>Paediatrician &middot; Trainer &middot; Mentor</small></span>
+            </li>
+            <li>
+              <span class="pf-k">Based in</span>
+              <span class="pf-v">London, United Kingdom<small>Working with Community Empowerment Lab, India</small></span>
+            </li>
+            <li>
+              <span class="pf-k">Credentials</span>
+              <span class="pf-v">MD Paediatrics &middot; MBBS<small>Fellowship in Neonatal Medicine (WUTH)</small></span>
+            </li>
+            <li>
+              <span class="pf-k">Instructor</span>
+              <span class="pf-v">NLS &middot; GIC &middot; NRP<small>Resuscitation Council UK</small></span>
+            </li>
+            <li>
+              <span class="pf-k">Languages</span>
+              <span class="pf-v">English<small>Full professional proficiency</small></span>
+            </li>
+            <li>
+              <span class="pf-k">Open to</span>
+              <span class="pf-v">Teaching, research and neonatal care collaborations</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-card" data-delay="90">
+          <div class="idx">/ Reach him directly</div>
+          <h3>Email &amp; phone</h3>
+          <div class="contact-options">
+            <a class="contact-opt" href="mailto:drajinkyakale@gmail.com">
+              <span class="co-icon mail" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+              </span>
+              <span class="co-text"><b>Email</b><small>drajinkyakale@gmail.com</small></span>
+              <span class="co-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="contact-opt" href="tel:+918805365048">
+              <span class="co-icon tel" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12.5 12.5 0 0 0 6.4 6.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+              </span>
+              <span class="co-text"><b>Phone</b><small>+91 88053 65048</small></span>
+              <span class="co-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="contact-opt" href="https://www.instagram.com/teaching_paediatrician?igshid=Zjc2ZTc4Nzk%3D" target="_blank" rel="noopener">
+              <span class="co-icon ig" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <defs>
+                    <linearGradient id="igGradProfile" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FEDA75"/><stop offset="25%" stop-color="#FA7E1E"/>
+                      <stop offset="50%" stop-color="#D62976"/><stop offset="75%" stop-color="#962FBF"/>
+                      <stop offset="100%" stop-color="#4F5BD5"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="2.9" y="2.9" width="18.2" height="18.2" rx="5.2" stroke="url(#igGradProfile)" stroke-width="1.9"/>
+                  <circle cx="12" cy="12" r="4.2" stroke="url(#igGradProfile)" stroke-width="1.9"/>
+                  <circle cx="17.4" cy="6.7" r="1.2" fill="url(#igGradProfile)"/>
+                </svg>
+              </span>
+              <span class="co-text"><b>Instagram</b><small>@teaching_paediatrician</small></span>
+              <span class="co-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="contact-opt" href="https://www.linkedin.com/in/drajinkykaleneonatologist" target="_blank" rel="noopener">
+              <span class="co-icon li" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7.5 0h4.78v2.2h.07c.67-1.2 2.3-2.46 4.73-2.46 5.06 0 6 3.33 6 7.66V24h-5v-7.4c0-1.77-.03-4.05-2.47-4.05-2.47 0-2.85 1.93-2.85 3.92V24h-5V8z"/></svg>
+              </span>
+              <span class="co-text"><b>LinkedIn</b><small>in/drajinkykaleneonatologist</small></span>
+              <span class="co-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="section contact" id="contact">
+    <div class="container-tight">
+      <span class="eyebrow">Let's connect</span>
+      <h2>Teaching, research, or newborn care?</h2>
+      <a class="contact-mail" href="mailto:drajinkyakale@gmail.com">drajinkyakale@gmail.com</a>
+      <a class="contact-mail" href="tel:+918805365048" style="display: block; margin-top: 10px;">+91 88053 65048</a>
+      <div class="socials">
+        <a class="social" href="#contact" data-open-contact>Get in touch ↗</a>
+        <a class="social" href="https://www.linkedin.com/in/drajinkykaleneonatologist" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="social" href="https://www.instagram.com/teaching_paediatrician?igshid=Zjc2ZTc4Nzk%3D" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="social" href="mailto:drajinkyakale@gmail.com">Email ↗</a>
+        <a class="social" href="tel:+918805365048">Call ↗</a>
+      </div>
+      <div class="foot">
+        <span>© <span id="year">2026</span> Dr. Ajinkya Kale · London, United Kingdom</span>
+        <span class="mono">Paediatrician · Neonatologist · Educator</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT MODAL ============================ -->
+  <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="cmClose" type="button" aria-label="Close">✕</button>
+      <span class="eyebrow">Get in touch</span>
+      <h3 id="cmTitle">Let's talk.</h3>
+      <p class="modal-sub">Whether it's neonatal care, teaching or research — reach out.</p>
+
+      <div class="contact-options">
+        <a class="contact-opt" href="https://www.linkedin.com/in/drajinkykaleneonatologist" target="_blank" rel="noopener">
+          <span class="co-icon li" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7.5 0h4.78v2.2h.07c.67-1.2 2.3-2.46 4.73-2.46 5.06 0 6 3.33 6 7.66V24h-5v-7.4c0-1.77-.03-4.05-2.47-4.05-2.47 0-2.85 1.93-2.85 3.92V24h-5V8z"/></svg>
+          </span>
+          <span class="co-text"><b>LinkedIn</b><small>in/drajinkykaleneonatologist</small></span>
+          <span class="co-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="contact-opt" href="https://www.instagram.com/teaching_paediatrician?igshid=Zjc2ZTc4Nzk%3D" target="_blank" rel="noopener">
+          <span class="co-icon ig" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="igGradModal" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FEDA75"/><stop offset="25%" stop-color="#FA7E1E"/>
+                  <stop offset="50%" stop-color="#D62976"/><stop offset="75%" stop-color="#962FBF"/>
+                  <stop offset="100%" stop-color="#4F5BD5"/>
+                </linearGradient>
+              </defs>
+              <rect x="2.9" y="2.9" width="18.2" height="18.2" rx="5.2" stroke="url(#igGradModal)" stroke-width="1.9"/>
+              <circle cx="12" cy="12" r="4.2" stroke="url(#igGradModal)" stroke-width="1.9"/>
+              <circle cx="17.4" cy="6.7" r="1.2" fill="url(#igGradModal)"/>
+            </svg>
+          </span>
+          <span class="co-text"><b>Instagram</b><small>@teaching_paediatrician</small></span>
+          <span class="co-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="contact-opt" href="mailto:drajinkyakale@gmail.com">
+          <span class="co-icon mail" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+          </span>
+          <span class="co-text"><b>Email</b><small>drajinkyakale@gmail.com</small></span>
+          <span class="co-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="contact-opt" href="tel:+918805365048">
+          <span class="co-icon tel" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.4a12.5 12.5 0 0 0 6.4 6.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+          </span>
+          <span class="co-text"><b>Phone</b><small>+91 88053 65048</small></span>
+          <span class="co-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- Nav scroll state ---------------- */
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 30);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ============================================================
+     HERO — interactive care network (relabelled for neonatology)
+     ============================================================ */
+  const canvas = document.getElementById("net");
+  const tip = document.getElementById("nodeTip");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let W, H, dpr;
+
+    const labels = [
+      { id: "core",  t: "Newborn Care",   hub: true, r: 7 },
+      { id: "neo",   t: "Neonatology",    r: 6 },
+      { id: "resus", t: "Resuscitation",  r: 6 },
+      { id: "prem",  t: "Prematurity",    r: 5 },
+      { id: "inf",   t: "Infections",     r: 5 },
+      { id: "edu",   t: "Med Education",  r: 6 },
+      { id: "res",   t: "Research",       r: 5 },
+      { id: "qi",    t: "Audits · QI",    r: 5 },
+      { id: "paed",  t: "Paediatrics",    r: 6 },
+      { id: "ment",  t: "Global Mentoring", r: 4 },
+      { id: "nicu",  t: "NICU",           r: 4 }
+    ];
+    const links = [
+      ["core","neo"],["core","paed"],["core","edu"],["core","resus"],
+      ["neo","prem"],["neo","inf"],["neo","nicu"],["resus","nicu"],
+      ["edu","ment"],["edu","res"],["res","qi"],["qi","neo"],
+      ["paed","neo"],["inf","nicu"],["ment","resus"]
+    ];
+
+    let nodes = [];
+    const mouse = { x: -9999, y: -9999, active: false };
+    let hovered = null;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    }
+
+    function seed() {
+      if (nodes.length === labels.length) {
+        nodes.forEach(n => { n.x = Math.min(Math.max(n.x, 40), W - 40); n.y = Math.min(Math.max(n.y, 40), H - 40); });
+        return;
+      }
+      nodes = labels.map((l, i) => {
+        const a = (i / labels.length) * Math.PI * 2;
+        const spread = l.hub ? 0 : 0.22 + Math.random() * 0.3;
+        return {
+          ...l,
+          x: W * (0.5 + Math.cos(a) * spread) + (Math.random() - 0.5) * 60,
+          y: H * (0.5 + Math.sin(a) * spread) + (Math.random() - 0.5) * 60,
+          vx: 0, vy: 0,
+          hx: W * (0.5 + Math.cos(a) * (l.hub ? 0 : spread)),
+          hy: H * (0.5 + Math.sin(a) * (l.hub ? 0 : spread)),
+          phase: Math.random() * Math.PI * 2
+        };
+      });
+    }
+
+    function neighbours(id) {
+      const set = new Set();
+      links.forEach(([a, b]) => { if (a === id) set.add(b); if (b === id) set.add(a); });
+      return set;
+    }
+
+    function tickPhysics(time) {
+      nodes.forEach(n => {
+        const fx = n.hx + Math.cos(time / 2600 + n.phase) * (n.hub ? 6 : 26);
+        const fy = n.hy + Math.sin(time / 3100 + n.phase) * (n.hub ? 6 : 26);
+        n.vx += (fx - n.x) * 0.012;
+        n.vy += (fy - n.y) * 0.012;
+        if (mouse.active) {
+          const dx = n.x - mouse.x, dy = n.y - mouse.y;
+          const d2 = dx * dx + dy * dy;
+          const R = 150;
+          if (d2 < R * R) {
+            const d = Math.sqrt(d2) || 1;
+            const f = (1 - d / R) * 2.6;
+            n.vx += (dx / d) * f;
+            n.vy += (dy / d) * f;
+          }
+        }
+        n.vx *= 0.86; n.vy *= 0.86;
+        n.x += n.vx; n.y += n.vy;
+      });
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, W, H);
+      const map = Object.fromEntries(nodes.map(n => [n.id, n]));
+      const hot = hovered ? neighbours(hovered) : null;
+
+      links.forEach(([a, b]) => {
+        const na = map[a], nb = map[b];
+        const lit = hovered && (a === hovered || b === hovered);
+        ctx.beginPath();
+        ctx.moveTo(na.x, na.y);
+        ctx.lineTo(nb.x, nb.y);
+        ctx.strokeStyle = lit ? "rgba(59,140,255,0.85)" : "rgba(96,130,178,0.18)";
+        ctx.lineWidth = lit ? 1.4 : 0.8;
+        ctx.stroke();
+        if (!reduceMotion) {
+          const t = ((time / 2200) + (a.charCodeAt(0) + b.charCodeAt(0)) / 30) % 1;
+          const px = na.x + (nb.x - na.x) * t;
+          const py = na.y + (nb.y - na.y) * t;
+          ctx.beginPath();
+          ctx.arc(px, py, lit ? 2.4 : 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = lit ? "rgba(246,166,35,0.95)" : "rgba(59,140,255,0.32)";
+          ctx.fill();
+        }
+      });
+
+      nodes.forEach(n => {
+        const isHover = n.id === hovered;
+        const isNeighbour = hot && hot.has(n.id);
+        const active = isHover || isNeighbour || !hovered;
+        const r = n.r + (isHover ? 3 : 0);
+        if (active) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r + 8, 0, Math.PI * 2);
+          ctx.fillStyle = n.hub ? "rgba(246,166,35,0.10)" : "rgba(59,140,255,0.10)";
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = n.hub ? "#F6A623" : (active ? "#3B8CFF" : "#33486a");
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(10,16,24,0.9)";
+        ctx.stroke();
+        if (n.hub) {
+          ctx.font = "600 13px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "rgba(234,241,251,0.92)";
+          ctx.textAlign = "center";
+          ctx.fillText(n.t, n.x, n.y - r - 12);
+        }
+      });
+    }
+
+    let raf;
+    function loop(time) { tickPhysics(time); draw(time); raf = requestAnimationFrame(loop); }
+
+    canvas.addEventListener("pointermove", e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      mouse.active = true;
+      hovered = null;
+      let best = 22 * 22;
+      nodes.forEach(n => {
+        const dx = n.x - mouse.x, dy = n.y - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < best) { best = d2; hovered = n.id; }
+      });
+      if (hovered) {
+        const n = nodes.find(x => x.id === hovered);
+        tip.style.left = (rect.left + n.x) + "px";
+        tip.style.top = (rect.top + n.y) + "px";
+        tip.innerHTML = '<span class="k">●</span> ' + n.t;
+        tip.style.opacity = "1";
+        canvas.style.cursor = "pointer";
+      } else {
+        tip.style.opacity = "0";
+        canvas.style.cursor = "default";
+      }
+    });
+    canvas.addEventListener("pointerleave", () => {
+      mouse.active = false; mouse.x = mouse.y = -9999; hovered = null;
+      tip.style.opacity = "0"; canvas.style.cursor = "default";
+    });
+    canvas.addEventListener("pointerdown", () => {
+      if (hovered) document.getElementById("experience").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    window.addEventListener("resize", resize);
+    resize();
+    if (reduceMotion) { draw(0); } else { raf = requestAnimationFrame(loop); }
+  }
+
+  /* ============================================================ Scroll reveals */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const el = en.target;
+        const delay = el.dataset.delay ? parseInt(el.dataset.delay, 10) : 0;
+        setTimeout(() => el.classList.add("in"), reduceMotion ? 0 : delay);
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.18 });
+  document.querySelectorAll(".tl-item, .skill-card, .edu-card, .profile-card").forEach(el => io.observe(el));
+
+  /* ============================================================ Animated counters */
+  const fmt = (v, dec) => dec ? v.toFixed(dec) : Math.round(v).toString();
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.dec || "0", 10);
+      const dur = 1300;
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.firstChild.textContent = fmt(target * eased, dec);
+        if (p < 1) requestAnimationFrame(step);
+        else el.firstChild.textContent = fmt(target, dec);
+      };
+      if (reduceMotion) el.firstChild.textContent = fmt(target, dec);
+      else requestAnimationFrame(step);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach(el => counterIO.observe(el));
+
+
+  /* ============================================================ CONTACT MODAL */
+  const cm = document.getElementById("contactModal");
+  if (cm) {
+    const closeEl = document.getElementById("cmClose");
+    let lastFocus = null, hideTimer = null;
+    const openModal = (e) => {
+      if (e) e.preventDefault();
+      lastFocus = document.activeElement;
+      clearTimeout(hideTimer);
+      cm.hidden = false;
+      requestAnimationFrame(() => cm.classList.add("open"));
+      document.body.style.overflow = "hidden";
+      closeEl.focus();
+    };
+    const closeModal = () => {
+      cm.classList.remove("open");
+      document.body.style.overflow = "";
+      hideTimer = setTimeout(() => { cm.hidden = true; }, 320);
+      if (lastFocus) lastFocus.focus();
+    };
+    document.querySelectorAll("[data-open-contact]").forEach(b => b.addEventListener("click", openModal));
+    closeEl.addEventListener("click", closeModal);
+    cm.addEventListener("click", (e) => { if (e.target === cm) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !cm.hidden) closeModal(); });
+  }
+
+  /* ---------------- footer year ---------------- */
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+})();
+  </script>
+</body>
+</html>
